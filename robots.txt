@@ -1,0 +1,29 @@
+# robots.txt — HYU Abogados (https://hyu.cl)
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://hyu.cl/sitemap.xml
+
+# AI / LLM crawlers — explicitly permitted
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: cohere-ai
+Allow: /

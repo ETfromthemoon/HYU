@@ -1,0 +1,17 @@
+# Dev / test
+mobile-test.html
+
+# Image pipeline (sources y script de procesamiento)
+IMG/stock/
+IMG/process.py
+
+# Node / Vercel local
+node_modules/
+.vercel/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code local config
+.claude/

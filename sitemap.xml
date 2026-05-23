@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://hyu.cl/</loc>
+    <lastmod>2026-05-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es-CL" href="https://hyu.cl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hyu.cl/"/>
+  </url>
+
+  <url>
+    <loc>https://hyu.cl/nosotros.html</loc>
+    <lastmod>2026-05-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es-CL" href="https://hyu.cl/nosotros.html"/>
+  </url>
+
+  <url>
+    <loc>https://hyu.cl/especialidades.html</loc>
+    <lastmod>2026-05-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-CL" href="https://hyu.cl/especialidades.html"/>
+  </url>
+
+  <url>
+    <loc>https://hyu.cl/contacto.html</loc>
+    <lastmod>2026-05-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es-CL" href="https://hyu.cl/contacto.html"/>
+  </url>
+
+</urlset>
