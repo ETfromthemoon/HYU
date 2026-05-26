@@ -259,4 +259,172 @@
     });
   });
 
+  /* ============================================================
+     v6 ADDITIONS — Diagnostic Quiz + Smart WhatsApp
+     ============================================================ */
+
+  /* ===== DIAGNOSTIC INTERACTIVE QUIZ ===== */
+  const diagBox = document.getElementById('diag-box');
+  if (diagBox) {
+    const answers = { area: null, urgency: null, channel: null };
+    const steps = diagBox.querySelectorAll('.diagnostic__step');
+    const progressBar = document.getElementById('diag-progress');
+    const stepLbl = document.getElementById('diag-step-num');
+    const resetBtn = document.getElementById('diag-reset');
+
+    const partnerMap = {
+      laboral: {
+        name: 'Michael Ulriksen',
+        fname: 'Michael',
+        img: 'michael-ulriksen',
+        area: 'derecho laboral y procesal de familia',
+        wa: 'Hola%20Michael%2C%20necesito%20asesoría%20laboral.'
+      },
+      civil: {
+        name: 'Rodrigo Herrera',
+        fname: 'Rodrigo',
+        img: 'rodrigo-herrera',
+        area: 'derecho civil y empresarial',
+        wa: 'Hola%20Rodrigo%2C%20necesito%20asesoría%20civil.'
+      },
+      comercial: {
+        name: 'Rodrigo Herrera',
+        fname: 'Rodrigo',
+        img: 'rodrigo-herrera',
+        area: 'derecho comercial, sociedades y arbitraje',
+        wa: 'Hola%20Rodrigo%2C%20necesito%20asesoría%20para%20mi%20empresa.'
+      },
+      familia: {
+        name: 'Michael Ulriksen',
+        fname: 'Michael',
+        img: 'michael-ulriksen',
+        area: 'derecho procesal de familia',
+        wa: 'Hola%20Michael%2C%20necesito%20asesoría%20de%20familia.'
+      }
+    };
+
+    const goToStep = (target) => {
+      steps.forEach(s => s.classList.remove('is-active'));
+      const next = diagBox.querySelector(`[data-step="${target}"]`);
+      if (!next) return;
+      next.classList.add('is-active');
+
+      // progress bar
+      const stepMap = { '1': 33, '2': 66, '3': 100, 'result': 100 };
+      if (progressBar) progressBar.style.width = (stepMap[target] || 33) + '%';
+
+      // label
+      if (stepLbl) {
+        if (target === 'result') stepLbl.textContent = 'Resultado';
+        else stepLbl.textContent = `Paso ${target} de 3`;
+      }
+
+      // render result
+      if (target === 'result') renderResult();
+    };
+
+    const renderResult = () => {
+      const partner = partnerMap[answers.area] || partnerMap.civil;
+      const nameEl = document.getElementById('diag-partner-name');
+      const fnameEl = document.getElementById('diag-partner-fname');
+      const areaEl = document.getElementById('diag-area-text');
+      const imgWrap = document.getElementById('diag-partner-img');
+      const ctaPrimary = document.getElementById('diag-cta-primary');
+
+      if (nameEl) nameEl.textContent = partner.name;
+      if (fnameEl) fnameEl.textContent = partner.fname;
+      if (areaEl) areaEl.textContent = partner.area;
+      if (imgWrap) {
+        imgWrap.innerHTML = `
+          <source type="image/avif" srcset="IMG/optimized/${partner.img}-600w.avif">
+          <source type="image/webp" srcset="IMG/optimized/${partner.img}-600w.webp">
+          <img src="IMG/optimized/${partner.img}-600w.jpg" alt="${partner.name}" width="300" height="375">
+        `;
+      }
+
+      // adjust CTA based on channel
+      if (ctaPrimary) {
+        let label = 'WhatsApp';
+        let href = 'https://wa.link/zmm3nv?text=' + partner.wa;
+        if (answers.channel === 'call') {
+          label = 'Llamar';
+          href = 'tel:+56966783536';
+          ctaPrimary.innerHTML = `Llamar al estudio <span class="arrow">→</span>`;
+        } else if (answers.channel === 'meeting') {
+          label = 'Reunión';
+          href = 'contacto.html';
+          ctaPrimary.innerHTML = `Agendar reunión con ${partner.fname} <span class="arrow">→</span>`;
+        } else {
+          ctaPrimary.innerHTML = `Contactar a ${partner.fname} por WhatsApp <span class="arrow">→</span>`;
+        }
+        ctaPrimary.href = href;
+      }
+    };
+
+    // Option click handlers
+    diagBox.querySelectorAll('.diag-opt').forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        const area = opt.dataset.area;
+        const urgency = opt.dataset.urgency;
+        const channel = opt.dataset.channel;
+        const next = opt.dataset.next;
+
+        if (area) answers.area = area;
+        if (urgency) answers.urgency = urgency;
+        if (channel) answers.channel = channel;
+
+        if (next) goToStep(next);
+      });
+    });
+
+    // Reset
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        answers.area = null;
+        answers.urgency = null;
+        answers.channel = null;
+        goToStep('1');
+      });
+    }
+  }
+
+  /* ===== SMART WHATSAPP TOGGLE ===== */
+  const waSmart = document.getElementById('waSmart');
+  const waToggle = document.getElementById('waSmartToggle');
+  const waClose = document.getElementById('waSmartClose');
+
+  if (waSmart && waToggle) {
+    const toggleWa = (force) => {
+      const willOpen = typeof force === 'boolean' ? force : !waSmart.classList.contains('is-open');
+      waSmart.classList.toggle('is-open', willOpen);
+      waToggle.setAttribute('aria-expanded', willOpen);
+    };
+    waToggle.addEventListener('click', () => toggleWa());
+    if (waClose) waClose.addEventListener('click', (e) => { e.stopPropagation(); toggleWa(false); });
+
+    // Click outside closes
+    document.addEventListener('click', (e) => {
+      if (!waSmart.contains(e.target) && waSmart.classList.contains('is-open')) {
+        toggleWa(false);
+      }
+    });
+
+    // Auto-open after 15s on first scroll engagement (one time)
+    let opened = false;
+    const autoOpen = () => {
+      if (opened) return;
+      if (window.scrollY > window.innerHeight) {
+        opened = true;
+        setTimeout(() => {
+          if (!waSmart.classList.contains('is-open')) toggleWa(true);
+        }, 800);
+        window.removeEventListener('scroll', autoOpen);
+      }
+    };
+    // Defer auto-open by 8 seconds minimum
+    setTimeout(() => {
+      window.addEventListener('scroll', autoOpen, { passive: true });
+    }, 8000);
+  }
+
 })();
