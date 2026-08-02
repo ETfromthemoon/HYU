@@ -409,22 +409,7 @@
       }
     });
 
-    // Auto-open after 15s on first scroll engagement (one time)
-    let opened = false;
-    const autoOpen = () => {
-      if (opened) return;
-      if (window.scrollY > window.innerHeight) {
-        opened = true;
-        setTimeout(() => {
-          if (!waSmart.classList.contains('is-open')) toggleWa(true);
-        }, 800);
-        window.removeEventListener('scroll', autoOpen);
-      }
-    };
-    // Defer auto-open by 8 seconds minimum
-    setTimeout(() => {
-      window.addEventListener('scroll', autoOpen, { passive: true });
-    }, 8000);
+    // Keep contact available without interrupting the reading flow.
   }
 
 })();
